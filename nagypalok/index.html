@@ -32,7 +32,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+.dchip{width:100%;flex:1 1 0}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--blueInk);padding-top:env(safe-area-inset-top,0px)}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
@@ -116,9 +117,9 @@ h2{font-size:20px;margin:0;font-weight:800;line-height:1.2}
 .factrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:15px}
 .fact b{font-weight:800}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;width:100%}
 .cal .dow{font-size:13px;color:var(--soft);font-weight:700;padding:4px 0}
-.cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;gap:0;position:relative}
+.cal button{width:100%;height:clamp(44px,12vw,58px);padding:0;margin:0;-webkit-appearance:none;appearance:none;border:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;gap:0;position:relative}
 .cal button.out{opacity:.35}
 .cal button.today{outline:2px solid var(--blue)}
 .cal button.sel{background:var(--blue);color:var(--blueInk)}
@@ -155,9 +156,9 @@ h2{font-size:20px;margin:0;font-weight:800;line-height:1.2}
 .kpi span{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
 .kpi span.up{color:var(--green);font-weight:700}
 .kpi span.down{color:var(--red);font-weight:700}
-.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.mgrid{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .mgrid .dow{font-size:12px;color:var(--soft);font-weight:700}
-.mgrid div.d{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--card);color:var(--soft)}
+.mgrid div.d{width:100%;height:clamp(34px,10vw,48px);border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--card);color:var(--soft)}
 .mgrid div.d.done{background:var(--green);color:#fff}
 .mgrid div.d.miss{background:transparent;border:2px dashed light-dark(#d9a19c,#8a4b45);color:var(--red)}
 .mgrid div.d.plan{background:var(--blueSoft);color:var(--blue)}
@@ -217,7 +218,7 @@ const T={hu:{
  settings:"Beállítások",language:"Nyelv",trainingDays:"Edzésnapok",daysHint:"Az első kiválasztott nap A, a következő B edzés, és így felváltva.",
  logout:"Kijelentkezés",save:"Mentés",saved:"Mentve",calendar:"Válassz napot",legendTrain:"A / B: edzésnap",legendDone:"edzés megvolt",
  howTo:"Mire figyelj",target:"Cél",where:"Hol",startW:"Kezdősúly",estMin:m=>`kb. ${m} perc`,progressTxt:(d,t)=>`${d} / ${t} kész`,
- easyWeeks:"Az első két hétben 2 kör, könnyű súllyal: most a mozdulatot tanuljátok.",
+ easyWeeks:"Az első két hétben 2 sor gyakorlatonként, könnyű súllyal: most a mozdulatot tanuljátok.",exercise:"gyakorlat",setsN:n=>`${n} sor`,restBetween:s=>`Pihenő ${s} mp minden sor után`,
  more:"Tovább",less:"Kevesebb",errLogin:"Hibás e-mail vagy jelszó.",errGeneric:"Valami nem sikerült. Próbáld újra.",errPw:"A jelszó legalább 6 karakter legyen.",errInvite:"Ezzel az e-mail-címmel még nem lehet regisztrálni. Szólj Lilinek, hogy vegye fel.",
  checkEmail:"Küldtünk egy megerősítő e-mailt. Kattints a benne lévő linkre, aztán lépj be.",
  dows:["H","K","Sze","Cs","P","Szo","V"],hello:n=>`Szia, ${n}!`,loading:"Betöltés…",
@@ -240,7 +241,7 @@ const T={hu:{
  settings:"Settings",language:"Language",trainingDays:"Training days",daysHint:"The first chosen day is workout A, the next is B, and so on.",
  logout:"Log out",save:"Save",saved:"Saved",calendar:"Pick a day",legendTrain:"A / B: training day",legendDone:"workout done",
  howTo:"What to watch",target:"Target",where:"Where",startW:"Starting weight",estMin:m=>`about ${m} min`,progressTxt:(d,t)=>`${d} of ${t} done`,
- easyWeeks:"First two weeks: 2 rounds with light weights while you learn the movements.",
+ easyWeeks:"First two weeks: 2 sets per exercise with light weights while you learn the movements.",exercise:"exercise",setsN:n=>`${n} sets`,restBetween:s=>`Rest ${s} s after each set`,
  more:"More",less:"Less",errLogin:"Wrong email or password.",errGeneric:"Something went wrong. Please try again.",errPw:"The password needs at least 6 characters.",errInvite:"This email isn't invited yet. Ask Lili to add it.",
  checkEmail:"We sent you a confirmation email. Click the link in it, then log in.",
  dows:["Mo","Tu","We","Th","Fr","Sa","Su"],hello:n=>`Hi ${n}!`,loading:"Loading…",
@@ -288,32 +289,42 @@ const EX={
   tips:{hu:["Állj oldalt a géphez, a fogantyú a mellkasodnál.","Told ki egyenesen előre, és tartsd 2 másodpercig.","Ne engedd, hogy a kábel elfordítson.","Utána fordulj meg, és a másik oldal jön."],en:["Stand side-on to the machine, handle at your chest.","Press straight out and hold for 2 seconds.","Don't let the cable twist you.","Then turn round for the other side."]}},
  abduct:{hu:"Csípőtávolító gép",en:"Hip abduction machine",where:{hu:"Gépek",en:"Machines"},anim:"abduct",
   tips:{hu:["Ülj hátra egyenes háttal.","Told szét a térded, egy pillanatig tartsd.","Lassan engedd vissza, a súlyok ne csattanjanak.","A far izmait erősíti, a térdnek is jó."],en:["Sit back with a straight back.","Push the knees apart and hold for a moment.","Return slowly without letting the weights clank.","Strengthens the glutes, which also helps the knees."]}},
+ backext:{hu:"Hátnyújtás padon",en:"Back extension",where:{hu:"Hátnyújtó (hiperextenziós) pad",en:"Back extension bench"},anim:"backext",
+  tips:{hu:["A párna a csípőcsontod alatt legyen, hogy csípőből tudj hajolni.","Kezeid keresztben a mellkason.","Lassan engedj le, aztán emelkedj fel, amíg a tested egy vonalba nem kerül a lábaddal.","Fent ne feszíts túl hátra, ne homoríts."],en:["The pad sits just below your hip bones so you can bend at the hips.","Cross your arms over your chest.","Lower slowly, then rise until your body is in line with your legs.","Don't lean back past straight at the top."]}},
+ fly:{hu:"Tárogatás gépen",en:"Machine chest fly",where:{hu:"Gépek (pec deck / butterfly)",en:"Machines (pec deck / butterfly)"},anim:"fly",
+  tips:{hu:["Állítsd az ülést úgy, hogy a karod vállmagasságban legyen.","A hát végig a háttámlán, a váll lent.","Hozd össze a karod magad előtt, egy pillanatra szorítsd meg a mellkast.","Lassan engedd vissza, ne rántson hátra a súly."],en:["Set the seat so your arms are at shoulder height.","Back on the pad, shoulders down.","Bring your arms together in front, squeeze the chest for a moment.","Return slowly; don't let the weight pull you back."]}},
+ lateral:{hu:"Oldalemelés kézisúlyzóval",en:"Dumbbell lateral raise",where:{hu:"Kézisúlyzók",en:"Dumbbells"},anim:"lateral",
+  tips:{hu:["Állj egyenesen, a könyök enyhén hajlított.","Emeld oldalra a súlyzókat vállmagasságig, ne feljebb.","Ne lendíts, ne vond fel a vállad a füledig.","Lassan engedd le. Itt kis súly is bőven elég."],en:["Stand tall with a slight bend in the elbows.","Raise the dumbbells out to the side up to shoulder height, no higher.","No swinging, and don't shrug your shoulders up.","Lower slowly. A light weight is plenty here."]}},
+ ohtri:{hu:"Tricepsz nyújtás fej fölött, ülve",en:"Seated overhead triceps extension",where:{hu:"Kézisúlyzó, háttámlás pad",en:"Dumbbell, bench with back rest"},anim:"ohtri",
+  tips:{hu:["Ülj háttámlás padra, egy súlyzót fogj két kézzel a fejed fölött.","A könyök a füled mellett marad és előre néz, ne nyíljon szét.","Engedd le a súlyzót a tarkód mögé, aztán nyújtsd ki a karod.","Kifújva told fel, a hátad ne homorodjon."],en:["Sit on a bench with a back rest and hold one dumbbell overhead with both hands.","Keep the elbows beside your ears, pointing forward.","Lower the dumbbell behind your head, then straighten your arms.","Breathe out as you press up; don't arch your back."]}},
  farmer:{hu:"Farmerséta",en:"Farmer's walk",where:{hu:"Kézisúlyzók",en:"Dumbbells"},anim:"farmer",
   tips:{hu:["Egy-egy súlyzó a kezedben, a kar lóg.","Egyenes testtartás, a váll lent és hátra.","Rövid, nyugodt lépések, normál légzés."],en:["One dumbbell in each hand, arms hanging.","Stand tall, shoulders down and back.","Short, calm steps; breathe normally."]}}
 };
 
 /* ---------- the plan (from the Edzésterv sheet) ---------- */
 const PLAN={
- A:{name:{hu:"A edzés: gépek",en:"Workout A: machines"},min:42,
-  intro:{hu:["Ma a gépeken dolgoztok, egymás mellett, mindenki a saját súlyával.","Szuperszett: az 1-es és 2-es gyakorlatot egymás után csináljátok, utána jön a pihenő. Így megy körbe.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha minden körben megvan a felső szám, legközelebb jöhet nehezebb.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
-   en:["Today is machines, side by side, each with your own weights.","Superset: do exercise 1 then 2 back to back, then rest. Repeat for each round.","The last 2–3 reps should be hard, with 2–3 more still in the tank. Hit the top of the range every round and go heavier next time.","Never hold your breath: breathe out as you lift."]},
+ A:{name:{hu:"A edzés: láb és hát",en:"Workout A: legs and back"},min:40,
+  intro:{hu:["Egyszerű edzés: egymás után 5 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha mindhárom sorban megvan a felső szám, legközelebb jöhet egy kicsit nehezebb súly.","Apa: a combfeszítőn csak fájdalommentes tartományban, könnyű súllyal. Ha a térd 0–10-ből 3–4 fölött fáj, könnyíts vagy hagyd ki.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
+   en:["A simple session: 5 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","The last 2–3 reps should be hard, with 2–3 more in the tank. Hit the top number in all three sets and go a little heavier next time.","Dad: leg extension only in a pain-free range with a light weight. If the knee hurts above 3–4 out of 10, go lighter or skip it.","Never hold your breath: breathe out as you lift."]},
   blocks:[
    {kind:"single",ex:"bike",label:"warmup",target:{hu:"6 perc",en:"6 min"}},
-   {kind:"ss",rounds:3,rest:90,items:[{ex:"legpress",reps:"10–12",f:30,m:50},{ex:"row",reps:"10–12",f:15,m:30}]},
-   {kind:"ss",rounds:3,rest:90,items:[{ex:"chest",reps:"10–12",f:10,m:25},{ex:"pulldown",reps:"10–12",f:20,m:35}]},
-   {kind:"ss",rounds:3,rest:60,items:[{ex:"curl",reps:"12",f:15,m:25},{ex:"ext",reps:"12",f:10,m:15}]},
-   {kind:"ss",rounds:2,rest:60,items:[{ex:"spress",reps:"10–12",f:4,m:8,each:1},{ex:"deadbug",reps:"8",side:1,bw:1}]},
+   {kind:"ex",rounds:3,rest:75,items:[{ex:"curl",reps:"10–12",f:15,m:25}]},
+   {kind:"ex",rounds:3,rest:75,items:[{ex:"ext",reps:"10–12",f:10,m:15}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"rdl",reps:"10",f:6,m:10,each:1}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"pulldown",reps:"10–12",f:20,m:35}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"backext",reps:"12",bw:1}]},
    {kind:"single",ex:"stretch",label:"cooldown",target:{hu:"3 perc",en:"3 min"}}
   ]},
- B:{name:{hu:"B edzés: kézisúlyzók és kábel",en:"Workout B: dumbbells and cable"},min:44,
-  intro:{hu:["Ma a kézisúlyzóknál és a kábeles gépnél dolgoztok.","Szuperszett: az 1-es és 2-es gyakorlat egymás után, aztán pihenő.","Az első alkalommal próbáljátok ki a súlyt, és írjátok be, amit valóban emeltetek.","Ha a térd vagy bármi fáj (0–10-es skálán 3–4 fölött), könnyíts vagy hagyd ki."],
-   en:["Today is dumbbells and the cable station.","Superset: exercise 1 then 2 back to back, then rest.","The first time, test the weight and log what you actually lifted.","If the knee or anything hurts (above 3–4 out of 10), go lighter or skip it."]},
+ B:{name:{hu:"B edzés: mell, váll, kar",en:"Workout B: chest, shoulders, arms"},min:42,
+  intro:{hu:["Egyszerű edzés: egymás után 5 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","A lábtoló a combot és a csontokat is erősíti, ezért itt is van egy lábgyakorlat. Apa: a térd legfeljebb derékszögig hajoljon.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha mindhárom sorban megvan a felső szám, legközelebb jöhet egy kicsit nehezebb súly.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
+   en:["A simple session: 5 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","The leg press strengthens the thighs and the bones, so there's one leg exercise here too. Dad: bend the knees no further than a right angle.","The last 2–3 reps should be hard, with 2–3 more in the tank. Hit the top number in all three sets and go a little heavier next time.","Never hold your breath: breathe out as you lift."]},
   blocks:[
    {kind:"single",ex:"walk",label:"warmup",target:{hu:"6 perc",en:"6 min"}},
-   {kind:"ss",rounds:3,rest:90,items:[{ex:"boxsquat",reps:"10",f:6,m:12},{ex:"dbrow",reps:"10–12",side:1,f:8,m:14}]},
-   {kind:"ss",rounds:3,rest:90,items:[{ex:"rdl",reps:"10",f:6,m:12,each:1},{ex:"incline",reps:"10–12",f:5,m:12,each:1}]},
-   {kind:"ss",rounds:3,rest:60,items:[{ex:"facepull",reps:"12–15",f:7.5,m:12.5},{ex:"pallof",reps:"10",side:1,f:5,m:10}]},
-   {kind:"ss",rounds:2,rest:60,items:[{ex:"abduct",reps:"15",f:20,m:30},{ex:"farmer",reps:"30 m",f:8,m:16,each:1,dist:1}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"legpress",reps:"10–12",f:30,m:50}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"chest",reps:"10–12",f:10,m:25}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"fly",reps:"12",f:10,m:20}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"lateral",reps:"12",f:2,m:4,each:1}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"ohtri",reps:"12",f:4,m:8}]},
    {kind:"single",ex:"stretch",label:"cooldown",target:{hu:"3 perc",en:"3 min"}}
   ]}
 };
@@ -506,11 +517,35 @@ const ANIM={
   b:{hip:[80,86],t:-90,ua:-2,fa:0,th:86,sh:94,th2:98,sh2:84},
   bg:`${ground}<rect x="178" y="20" width="16" height="139" rx="3" fill="var(--eq)"/><circle cx="180" cy="56" r="6" fill="var(--eq2)"/>`,
   fg:J=>line(J.ha,[180,56],"var(--eq2)",2)+`<rect x="${f1(J.ha[0]-3)}" y="${f1(J.ha[1]-7)}" width="7" height="14" rx="2" fill="var(--acc)"/>`},
+ backext:{dur:3.2,
+  a:{hip:[96,96],t:66,ua:-110,fa:60,th:132,sh:132,ft:-120},
+  b:{hip:[96,96],t:-48,ua:110,fa:-30,th:132,sh:132,ft:-120},
+  bg:`${ground}<line x1="84" y1="108" x2="108" y2="88" stroke="var(--eq2)" stroke-width="10" stroke-linecap="round"/><line x1="96" y1="100" x2="96" y2="159" stroke="var(--eq)" stroke-width="6"/><line x1="40" y1="148" x2="96" y2="148" stroke="var(--eq)" stroke-width="6"/><line x1="44" y1="138" x2="54" y2="150" stroke="var(--eq2)" stroke-width="7" stroke-linecap="round"/>`},
+ ohtri:{dur:2.8,
+  a:{hip:[70,116],t:-90,ua:-102,fa:122,th:0,sh:90},
+  b:{hip:[70,116],t:-90,ua:-98,fa:-94,th:0,sh:90},
+  bg:`${ground}<line x1="58" y1="122" x2="58" y2="50" stroke="var(--eq2)" stroke-width="10" stroke-linecap="round"/><line x1="56" y1="124" x2="104" y2="124" stroke="var(--eq2)" stroke-width="9" stroke-linecap="round"/><line x1="76" y1="159" x2="76" y2="128" stroke="var(--eq)" stroke-width="6"/>`,
+  fg:J=>db(J.ha,90)},
  farmer:{dur:1.3,
   a:{hip:[100,90],t:-90,ua:90,fa:90,th:66,sh:94,th2:114,sh2:128,ft:-2,ft2:20},
   b:{hip:[100,90],t:-90,ua:90,fa:90,th:114,sh:128,th2:66,sh2:94,ft:20,ft2:-2},
   bg:ground,fg:J=>db(J.ha,0)}
 };
+function lateralSVG(s){ // front view standing, s = 0 arms down .. 1 arms at shoulder height
+ let o=ground+line([100,118],[100,66],"var(--fig)",16)+`<circle cx="100" cy="46" r="12" fill="var(--fig)"/>`;
+ o+=poly([[94,116],[92,138],[91,158]],"var(--fig)",9)+poly([[106,116],[108,138],[109,158]],"var(--fig)",9);
+ [-1,1].forEach(d=>{const sh=[100+d*10,68];const ang=(d<0?180:0)+(d<0?-1:1)*lerp(78,4,s)*(d<0?-1:1)*(d<0?-1:1);const a=d<0?180-lerp(78,4,s)*-1:0;
+  const deg=d<0?lerp(100,182,s):lerp(80,-2,s);const el=P(sh,deg,26),ha=P(el,deg+(d<0?6:-6),24);o+=poly([sh,el,ha],"var(--fig)",8)+db(ha,90)});
+ return o;
+}
+function flySVG(s){ // front view seated pec deck, s = 0 open .. 1 closed
+ let o=`${ground}<rect x="66" y="36" width="68" height="78" rx="6" fill="var(--eq)"/><rect x="56" y="112" width="88" height="12" rx="4" fill="var(--eq2)"/><line x1="100" y1="159" x2="100" y2="126" stroke="var(--eq)" stroke-width="6"/>`;
+ o+=line([100,112],[100,62],"var(--fig)",16)+`<circle cx="100" cy="42" r="12" fill="var(--fig)"/>`;
+ o+=poly([[94,114],[86,126],[84,156]],"var(--fig)",9)+poly([[106,114],[114,126],[116,156]],"var(--fig)",9);
+ [-1,1].forEach(d=>{const sh=[100+d*11,66];const el=[100+d*lerp(40,9,s),lerp(68,72,s)];const ha=[el[0],el[1]-24];
+  o+=poly([sh,el,ha],"var(--fig)",8)+`<rect x="${f1(el[0]-4)}" y="${f1(ha[1]-2)}" width="8" height="26" rx="3" fill="var(--acc)"/>`});
+ return o;
+}
 function abductSVG(s){ // front view, s = 0 closed .. 1 open
  const kx=22+18*s,fx=kx+2;let o=`${ground}<rect x="56" y="112" width="88" height="12" rx="4" fill="var(--eq2)"/><rect x="66" y="40" width="68" height="74" rx="6" fill="var(--eq)"/><line x1="76" y1="159" x2="76" y2="126" stroke="var(--eq)" stroke-width="6"/><line x1="124" y1="159" x2="124" y2="126" stroke="var(--eq)" stroke-width="6"/>`;
  o+=line([100,110],[100,62],"var(--fig)",16)+`<circle cx="100" cy="40" r="12" fill="var(--fig)"/>`;
@@ -526,6 +561,8 @@ function poseAt(A,k){
 }
 function frame(name,k){
  if(name==="abduct")return abductSVG(k);
+ if(name==="lateral")return lateralSVG(k);
+ if(name==="fly")return flySVG(k);
  const A=ANIM[name];const p=poseAt(A,k);const J=joints(p);J.ang=p.sh;
  return A.bg+figure(J,{noFarArm:name==="dbrow"?false:false})+(A.fg?A.fg(J):"");
 }
@@ -630,8 +667,8 @@ function setRow(it,r){
  const unit=it.each?t("kgEach"):t("kg");
  return `<div class="setrow ${log.done?"done":""}" data-key="${key}" data-ex="${it.ex}" data-set="${r}">
   <div class="setno">${t("set")(r)}</div>
-  <div class="inputs"><label class="num"><input inputmode="numeric" data-f="reps" value="${esc(log.reps??"")}" placeholder="${esc(repsPh)}" aria-label="${t("reps")}"><span>${it.dist?"m":t("reps")}</span></label>
-   ${it.bw?"":`<label class="num"><input inputmode="decimal" data-f="kg" value="${esc(fmtKg(log.kg))}" placeholder="${esc(fmtKg(kgPh))}" aria-label="${unit}"><span>${unit}</span></label>`}</div>
+  <div class="inputs"><label class="num"><input inputmode="numeric" data-f="reps" value="${esc(log.reps??(log.done?"":prev?.reps??""))}" placeholder="${esc(repsPh)}" aria-label="${t("reps")}"><span>${it.dist?"m":t("reps")}</span></label>
+   ${it.bw?"":`<label class="num"><input inputmode="decimal" data-f="kg" value="${esc(fmtKg(log.kg??(log.done?null:prev?.kg)))}" placeholder="${esc(fmtKg(kgPh))}" aria-label="${unit}"><span>${unit}</span></label>`}</div>
   <button class="check" data-check aria-label="${t("doneMark")}" aria-pressed="${!!log.done}">${I.check}</button>
   <div class="prev">${prev?esc(t("prev")(prev.reps??"–",fmtKg(prev.kg)??"–")):(r===1&&!it.bw?esc(t("first")):"")}</div>
  </div>`;
@@ -647,6 +684,10 @@ function renderDay(){
   W.blocks.forEach((b,bi)=>{
    if(b.kind==="single"){const key=b.ex+"#1",log=S.logs[key]||{};total++;if(log.done)done++;
     blocks+=`<section class="block"><div class="blockhead"><h2>${t(b.label)}</h2></div><div class="ex">${exHead(b.ex,b.target[S.lang])}<div class="single ${log.done?"done":""}" data-key="${key}" data-ex="${b.ex}" data-set="1"><span style="font-weight:700">${esc(b.target[S.lang])}</span><button class="check" data-check aria-label="${t("doneMark")}" aria-pressed="${!!log.done}">${I.check}</button></div></div></section>`;return}
+   if(b.kind==="ex"){const it=b.items[0],R=roundsFor(b);const sub=`${t("setsN")(R)} × ${it.reps} ${t("reps")}`;let rows="";
+    for(let r=1;r<=R;r++){total++;if(S.logs[it.ex+"#"+r]?.done)done++;rows+=setRow(it,r)}
+    blocks+=`<section class="block"><div class="blockhead"><h2>${bi}. ${t("exercise")}</h2><span class="tag">${t("setsN")(R)}</span></div><div class="ex">${exHead(it.ex,sub)}${rows}</div>
+     <div class="rest"><div class="resticon">${I.hand}</div><span>${t("restBetween")(b.rest)}</span><button class="startbtn" data-rest="${b.rest}">${I.clock}${t("start")}</button></div></section>`;return}
    const R=roundsFor(b);let h=`<section class="block"><div class="blockhead"><h2>${t("superset")} ${bi}</h2><span class="tag">${t("rounds")(R)}</span></div>`;
    for(let r=1;r<=R;r++){
     h+=`<div class="round">${t("round")(r)}</div>`;
@@ -657,7 +698,7 @@ function renderDay(){
    }
    blocks+=h+`</section>`;
   });
-  const easy=W.blocks.some(b=>b.kind==="ss"&&roundsFor(b)<b.rounds);
+  const easy=W.blocks.some(b=>b.kind!=="single"&&roundsFor(b)<b.rounds);
   body=`<h1>${esc(W.name[S.lang])}</h1><div class="meta"><span>${t("estMin")(W.min)}</span><span>${esc(t("hello")(S.profile?.display_name||""))}</span></div>
    <div class="progress" aria-hidden="true"><i style="width:${total?Math.round(done/total*100):0}%"></i></div><div class="meta">${t("progressTxt")(done,total)}</div>
    <div class="card intro">${W.intro[S.lang].slice(0,S.introOpen?9:1).map(p=>`<p>${esc(p)}</p>`).join("")}<button class="more" id="introBtn">${S.introOpen?t("less"):t("more")}</button>
@@ -677,7 +718,12 @@ function bindDay(){
  document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=>openInfo(b.dataset.info));
  document.querySelectorAll("[data-rest]").forEach(b=>b.onclick=()=>startTimer(+b.dataset.rest));
  document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>toggleSet(b.closest("[data-key]")));
- document.querySelectorAll(".setrow input").forEach(inp=>inp.addEventListener("change",()=>saveInputs(inp.closest(".setrow"),false)));
+ document.querySelectorAll(".setrow input").forEach(inp=>{
+  let tm=0;const row=inp.closest(".setrow");
+  inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>saveInputs(row,false),700)});
+  inp.addEventListener("change",()=>{clearTimeout(tm);saveInputs(row,false)});
+  inp.addEventListener("focus",()=>{try{inp.select()}catch(e){}});
+ });
 }
 const num=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(",","."));return isNaN(n)?null:n};
 async function saveInputs(row,toggle){
