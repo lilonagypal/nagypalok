@@ -54,3 +54,6 @@ create policy "manager reads logs"     on public.edzes_set_logs for select to au
 
 -- After Lili registers in the app, run once (with her email):
 -- insert into public.edzes_managers (user_id) select id from auth.users where email = 'LILI_EMAIL_HERE';
+
+-- Family list: who is auto-confirmed at sign-up, and their starting-weight profile (m = heavier).
+-- Applied 2026-12-14; see the live database for the current list.

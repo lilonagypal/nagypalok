@@ -571,7 +571,6 @@ function renderAuth(){
    ${reg?`<label class="field"><span>${t("name")}</span><input id="fName" autocomplete="given-name" required></label>`:""}
    <label class="field"><span>${t("email")}</span><input id="fEmail" type="email" autocomplete="email" inputmode="email" required></label>
    <label class="field"><span>${t("password")}</span><input id="fPw" type="password" autocomplete="${reg?"new-password":"current-password"}" required></label>
-   ${reg?`<div class="field"><span>${t("weights")}</span><div class="seg" id="wpSeg"><button type="button" data-v="f" class="on">${t("wLight")}</button><button type="button" data-v="m">${t("wHeavy")}</button></div></div>`:""}
    <p class="err" id="authErr"></p>
    <button class="finish" type="submit" style="margin-top:8px">${reg?t("registerBtn"):t("loginBtn")}</button>
   </form>
@@ -589,8 +588,8 @@ function renderAuth(){
   if(pw.length<6){err.textContent=t("errPw");return}
   try{
    if(reg){const name=$("#fName").value.trim()||email.split("@")[0];const u=await DB.signUp(email,pw,{name,wp});
-    if(u.pending){err.style.color="var(--green)";err.textContent=t("checkEmail");S.authMode="login";return}
-    await afterLogin(u,{display_name:name,weight_profile:wp})}
+    if(u.pending){try{const u2=await DB.signIn(email,pw);await afterLogin(u2,{display_name:name});return}catch(e){}err.style.color="var(--green)";err.textContent=t("checkEmail");S.authMode="login";return}
+    await afterLogin(u,{display_name:name})}
    else{const u=await DB.signIn(email,pw);await afterLogin(u)}
   }catch(x){err.textContent=reg?(/invitation|saving new user/i.test(x?.message||"")?t("errInvite"):t("errGeneric")):t("errLogin")}
  });
@@ -598,7 +597,7 @@ function renderAuth(){
 async function afterLogin(u,seed){
  S.user=u;
  let p=await DB.getProfile(u.id);
- if(!p){p=await DB.saveProfile({id:u.id,display_name:seed?.display_name||u.user_metadata?.display_name||"",weight_profile:seed?.weight_profile||u.user_metadata?.weight_profile||"f",lang:S.lang,training_days:[0,3],start_date:todayStr()})}
+ if(!p){const row={id:u.id,display_name:seed?.display_name||u.user_metadata?.display_name||"",lang:S.lang,training_days:[0,3],start_date:todayStr()};if(DB===Local)row.weight_profile="f";p=await DB.saveProfile(row)}
  S.profile=p;S.lang=p.lang||S.lang;lsSet("edz_lang",S.lang);
  S.date=todayStr();await loadDay();render();
 }
