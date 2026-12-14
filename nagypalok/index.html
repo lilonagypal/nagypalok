@@ -198,7 +198,7 @@ h2{font-size:20px;margin:0;font-weight:800;line-height:1.2}
 <script>
 {
 /* ---------- CONFIG: Supabase (Divona). Empty = demo mode stored on this device. ---------- */
-const CFG={url:"https://trjriegcrwhvlhljwywt.supabase.co",key:"sb_publishable_U4ym8g0N8-4C9qZqkbqOsg_fK9XpP8j"};
+const CFG={url:"https://fxoapbwtequnolvhqnyq.supabase.co",key:"sb_publishable_rYJXIcG4A5bdA60lqaWh5Q_GAmM7Nmw"};
 const ANCHOR="2026-12-14"; // a Monday: counting training days from here decides A/B
 
 /* ---------- i18n ---------- */
@@ -218,7 +218,7 @@ const T={hu:{
  logout:"Kijelentkezés",save:"Mentés",saved:"Mentve",calendar:"Válassz napot",legendTrain:"A / B: edzésnap",legendDone:"edzés megvolt",
  howTo:"Mire figyelj",target:"Cél",where:"Hol",startW:"Kezdősúly",estMin:m=>`kb. ${m} perc`,progressTxt:(d,t)=>`${d} / ${t} kész`,
  easyWeeks:"Az első két hétben 2 kör, könnyű súllyal: most a mozdulatot tanuljátok.",
- more:"Tovább",less:"Kevesebb",errLogin:"Hibás e-mail vagy jelszó.",errGeneric:"Valami nem sikerült. Próbáld újra.",errPw:"A jelszó legalább 6 karakter legyen.",
+ more:"Tovább",less:"Kevesebb",errLogin:"Hibás e-mail vagy jelszó.",errGeneric:"Valami nem sikerült. Próbáld újra.",errPw:"A jelszó legalább 6 karakter legyen.",errInvite:"Ezzel az e-mail-címmel még nem lehet regisztrálni. Szólj Lilinek, hogy vegye fel.",
  checkEmail:"Küldtünk egy megerősítő e-mailt. Kattints a benne lévő linkre, aztán lépj be.",
  dows:["H","K","Sze","Cs","P","Szo","V"],hello:n=>`Szia, ${n}!`,loading:"Betöltés…",
  progress:"Haladás",twoWeeks:"Két hét",setsChart:"Teljesített sorok",volChart:"Megmozgatott kg",goal:"Cél",avgTrain:"Átlag",todayShort:"Ma",goalNote:"Felül a sárga jel az aznapi terv, a piros pont a kimaradt edzés. Alul a sárga vonal az edzésnapok átlaga, a szaggatott vonalak ±10%.",family:"Család",sessions:"Edzések",volume:"Megmozgatott súly",lastW:"Utolsó edzés",never:"még nincs",
@@ -241,7 +241,7 @@ const T={hu:{
  logout:"Log out",save:"Save",saved:"Saved",calendar:"Pick a day",legendTrain:"A / B: training day",legendDone:"workout done",
  howTo:"What to watch",target:"Target",where:"Where",startW:"Starting weight",estMin:m=>`about ${m} min`,progressTxt:(d,t)=>`${d} of ${t} done`,
  easyWeeks:"First two weeks: 2 rounds with light weights while you learn the movements.",
- more:"More",less:"Less",errLogin:"Wrong email or password.",errGeneric:"Something went wrong. Please try again.",errPw:"The password needs at least 6 characters.",
+ more:"More",less:"Less",errLogin:"Wrong email or password.",errGeneric:"Something went wrong. Please try again.",errPw:"The password needs at least 6 characters.",errInvite:"This email isn't invited yet. Ask Lili to add it.",
  checkEmail:"We sent you a confirmation email. Click the link in it, then log in.",
  dows:["Mo","Tu","We","Th","Fr","Sa","Su"],hello:n=>`Hi ${n}!`,loading:"Loading…",
  progress:"Progress",twoWeeks:"Two weeks",setsChart:"Sets completed",volChart:"Weight moved (kg)",goal:"Goal",avgTrain:"Average",todayShort:"T",goalNote:"Top: the yellow mark is the day's plan and a red dot is a missed workout. Bottom: the yellow line is the training-day average, dashed lines ±10%.",family:"Family",sessions:"Workouts",volume:"Weight moved",lastW:"Last workout",never:"not yet",
@@ -592,7 +592,7 @@ function renderAuth(){
     if(u.pending){err.style.color="var(--green)";err.textContent=t("checkEmail");S.authMode="login";return}
     await afterLogin(u,{display_name:name,weight_profile:wp})}
    else{const u=await DB.signIn(email,pw);await afterLogin(u)}
-  }catch(x){err.textContent=reg?t("errGeneric"):t("errLogin")}
+  }catch(x){err.textContent=reg?(/invitation/i.test(x?.message||"")?t("errInvite"):t("errGeneric")):t("errLogin")}
  });
 }
 async function afterLogin(u,seed){
