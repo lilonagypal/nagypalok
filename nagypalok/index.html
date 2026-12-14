@@ -33,17 +33,16 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-appearance:none;appearance:none}
-.dchip{width:100%;flex:1 1 0}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--blueInk);padding-top:env(safe-area-inset-top,0px)}
-.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.top .wrap.bar{display:flex;align-items:center;gap:10px;min-height:60px}
 .datebtn{flex:1;display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:8px 0;text-align:left}
 .datebtn>svg{width:28px;height:28px;flex:none}
 .datebtn b{display:block;font-size:20px;line-height:1.15;font-weight:800}
 .datebtn small{display:block;font-size:14px;opacity:.85}
 .iconbtn{width:46px;height:46px;border-radius:50%;border:0;background:color-mix(in srgb,var(--blueInk) 16%,transparent);color:var(--blueInk);display:grid;place-items:center;flex:none}
 .iconbtn svg{width:24px;height:24px}
-.daystrip{display:flex;gap:6px;padding:4px 0 12px;overflow-x:auto;scrollbar-width:none}
+.daystrip{flex:1 1 auto;width:100%;display:flex;gap:6px;padding:4px 0 12px;overflow-x:auto;scrollbar-width:none}
 .daystrip::-webkit-scrollbar{display:none}
 .dchip{flex:1 0 44px;border:0;border-radius:14px;padding:6px 0 7px;background:color-mix(in srgb,var(--blueInk) 12%,transparent);color:var(--blueInk);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px}
 .dchip b{font-size:18px;font-weight:800;line-height:1.1}
@@ -649,7 +648,7 @@ async function loadDay(){
 function topBar(){
  const isToday=S.date===todayStr();
  const days=[...Array(7)].map((_,i)=>addDays(S.date,i-3));
- return `<header class="top"><div class="wrap">
+ return `<header class="top"><div class="wrap bar">
   <button class="datebtn" id="openCal" aria-label="${t("calendar")}">${I.cal}<span><b>${isToday?t("today")+", ":""}${esc(fmtDate(S.date,{month:"short",day:"numeric"}))}</b><small>${esc(fmtDate(S.date,{weekday:"long"}))}</small></span></button>
   <button class="iconbtn" id="openProg" aria-label="${t("progress")}">${I.chart}</button>
   <button class="iconbtn" id="openSet" aria-label="${t("settings")}">${I.gear}</button></div>
@@ -901,7 +900,7 @@ async function openProgress(uid){
  await renderProgress();window.scrollTo(0,0);
 }
 function progTop(){
- return `<header class="top"><div class="wrap"><button class="iconbtn" id="progBack" aria-label="${t("back")}">${I.back}</button>
+ return `<header class="top"><div class="wrap bar"><button class="iconbtn" id="progBack" aria-label="${t("back")}">${I.back}</button>
   <div class="datebtn" style="cursor:default"><span><b>${t("progress")}</b><small>${esc(S.profile.display_name||"")}</small></span></div></div></header>`;
 }
 async function renderProgress(){
