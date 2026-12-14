@@ -211,13 +211,13 @@ const T={hu:{
  trainAnyway:"Mégis edzenék ma:",workoutA:"A edzés",workoutB:"B edzés",
  superset:"Szuperszett",rounds:n=>`${n} kör`,round:n=>`${n}. kör`,set:n=>`${n}. sor`,reps:"ism.",kg:"kg",kgEach:"kg/db",
  rest:s=>`Pihenő ${s} mp`,start:"START",restNow:"Pihenő",skip:"Kész",go:"Mehet a következő!",
- prev:(r,k)=>`Legutóbb: ${r} × ${k} kg`,first:"Első alkalom: a javasolt súllyal kezdj",
+ prev:(r,k)=>`Legutóbb: ${r} × ${k} kg`,prevBw:r=>`Legutóbb: ${r} ism.`,first:"Első alkalom: a javasolt súllyal kezdj",
  warmup:"Bemelegítés",cooldown:"Levezetés",doneMark:"Kész",
  finish:"Edzés befejezése",finished:"Szép munka!",finishedText:(d,t)=>`${d} / ${t} sor kész. Minden mentve.`,ok:"Rendben",
  settings:"Beállítások",language:"Nyelv",theme:"Megjelenés",light:"Világos",dark:"Sötét",trainingDays:"Edzésnapok",daysHint:"Az első kiválasztott nap A, a következő B edzés, és így felváltva.",
  logout:"Kijelentkezés",save:"Mentés",saved:"Mentve",calendar:"Válassz napot",legendTrain:"A / B: edzésnap",legendDone:"edzés megvolt",
  howTo:"Mire figyelj",target:"Cél",where:"Hol",startW:"Kezdősúly",estMin:m=>`kb. ${m} perc`,progressTxt:(d,t)=>`${d} / ${t} kész`,
- easyWeeks:"Az első két hétben 2 sor gyakorlatonként, könnyű súllyal: most a mozdulatot tanuljátok.",exercise:"gyakorlat",setsN:n=>`${n} sor`,restBetween:s=>`Pihenő ${s} mp minden sor után`,
+ walkout:"Séta",easyWeeks:"Az első két hétben 2 sor gyakorlatonként, könnyű súllyal: most a mozdulatot tanuljátok.",exercise:"gyakorlat",setsN:n=>`${n} sor`,restBetween:s=>`Pihenő ${s} mp minden sor után`,
  more:"Tovább",less:"Kevesebb",errLogin:"Hibás e-mail vagy jelszó.",errGeneric:"Valami nem sikerült. Próbáld újra.",errPw:"A jelszó legalább 6 karakter legyen.",errInvite:"Ezzel az e-mail-címmel még nem lehet regisztrálni. Szólj Lilinek, hogy vegye fel.",
  checkEmail:"Küldtünk egy megerősítő e-mailt. Kattints a benne lévő linkre, aztán lépj be.",
  dows:["H","K","Sze","Cs","P","Szo","V"],hello:n=>`Szia, ${n}!`,loading:"Betöltés…",
@@ -234,13 +234,13 @@ const T={hu:{
  trainAnyway:"Train anyway today:",workoutA:"Workout A",workoutB:"Workout B",
  superset:"Superset",rounds:n=>`${n} rounds`,round:n=>`Round ${n}`,set:n=>`Set ${n}`,reps:"reps",kg:"kg",kgEach:"kg each",
  rest:s=>`Rest ${s} s`,start:"START",restNow:"Rest",skip:"Done",go:"On to the next one!",
- prev:(r,k)=>`Last time: ${r} × ${k} kg`,first:"First time: start with the suggested weight",
+ prev:(r,k)=>`Last time: ${r} × ${k} kg`,prevBw:r=>`Last time: ${r} reps`,first:"First time: start with the suggested weight",
  warmup:"Warm-up",cooldown:"Cool-down",doneMark:"Done",
  finish:"Finish workout",finished:"Great work!",finishedText:(d,t)=>`${d} of ${t} sets done. Everything is saved.`,ok:"OK",
  settings:"Settings",language:"Language",theme:"Appearance",light:"Light",dark:"Dark",trainingDays:"Training days",daysHint:"The first chosen day is workout A, the next is B, and so on.",
  logout:"Log out",save:"Save",saved:"Saved",calendar:"Pick a day",legendTrain:"A / B: training day",legendDone:"workout done",
  howTo:"What to watch",target:"Target",where:"Where",startW:"Starting weight",estMin:m=>`about ${m} min`,progressTxt:(d,t)=>`${d} of ${t} done`,
- easyWeeks:"First two weeks: 2 sets per exercise with light weights while you learn the movements.",exercise:"exercise",setsN:n=>`${n} sets`,restBetween:s=>`Rest ${s} s after each set`,
+ walkout:"Walk",easyWeeks:"First two weeks: 2 sets per exercise with light weights while you learn the movements.",exercise:"exercise",setsN:n=>`${n} sets`,restBetween:s=>`Rest ${s} s after each set`,
  more:"More",less:"Less",errLogin:"Wrong email or password.",errGeneric:"Something went wrong. Please try again.",errPw:"The password needs at least 6 characters.",errInvite:"This email isn't invited yet. Ask Lili to add it.",
  checkEmail:"We sent you a confirmation email. Click the link in it, then log in.",
  dows:["Mo","Tu","We","Th","Fr","Sa","Su"],hello:n=>`Hi ${n}!`,loading:"Loading…",
@@ -296,37 +296,67 @@ const EX={
   tips:{hu:["Állj egyenesen, a könyök enyhén hajlított.","Emeld oldalra a súlyzókat vállmagasságig, ne feljebb.","Ne lendíts, ne vond fel a vállad a füledig.","Lassan engedd le. Itt kis súly is bőven elég."],en:["Stand tall with a slight bend in the elbows.","Raise the dumbbells out to the side up to shoulder height, no higher.","No swinging, and don't shrug your shoulders up.","Lower slowly. A light weight is plenty here."]}},
  ohtri:{hu:"Tricepsz nyújtás fej fölött, ülve",en:"Seated overhead triceps extension",where:{hu:"Kézisúlyzó, háttámlás pad",en:"Dumbbell, bench with back rest"},anim:"ohtri",
   tips:{hu:["Ülj háttámlás padra, egy súlyzót fogj két kézzel a fejed fölött.","A könyök a füled mellett marad és előre néz, ne nyíljon szét.","Engedd le a súlyzót a tarkód mögé, aztán nyújtsd ki a karod.","Kifújva told fel, a hátad ne homorodjon."],en:["Sit on a bench with a back rest and hold one dumbbell overhead with both hands.","Keep the elbows beside your ears, pointing forward.","Lower the dumbbell behind your head, then straighten your arms.","Breathe out as you press up; don't arch your back."]}},
+ bcurl:{hu:"Bicepsz hajlítás kézisúlyzóval",en:"Dumbbell biceps curl",where:{hu:"Kézisúlyzók",en:"Dumbbells"},anim:"bcurl",
+  tips:{hu:["Állj egyenesen, a könyök a test mellett marad.","Hajlítsd fel a súlyzókat a vállad felé, lendítés nélkül.","Fent egy pillanatra szorítsd meg a karod, aztán lassan engedd le.","Ne dőlj hátra, a hát egyenes."],en:["Stand tall with your elbows by your sides.","Curl the dumbbells up toward your shoulders without swinging.","Squeeze at the top, then lower slowly.","Don't lean back; keep your back straight."]}},
+ breath:{hu:"Hasi légzés és medencefenék",en:"Belly breathing and pelvic floor",where:{hu:"Matrac vagy ágy",en:"Mat or bed"},anim:"breath",
+  tips:{hu:["Feküdj a hátadon, térd hajlítva, egyik kezed a hasadon.","Belégzésnél engedd, hogy a has és a bordák tágulnak, a medencefenék ellazul.","Kilégzésnél finoman húzd be a medencefeneket, mintha visszatartanád a pisit, és a has alja gyengéden befelé jön.","Nem kell erőlködni: inkább lassú és laza legyen."],en:["Lie on your back with knees bent and one hand on your belly.","As you breathe in, let your belly and ribs widen and the pelvic floor relax.","As you breathe out, gently lift the pelvic floor, as if stopping a wee, and let the lower belly draw in softly.","No straining: slow and relaxed is the point."]}},
+ pelvictilt:{hu:"Medencebillentés fekve",en:"Lying pelvic tilt",where:{hu:"Matrac",en:"Mat"},anim:"pelvictilt",
+  tips:{hu:["Hanyatt fekve, térd hajlítva, talp a földön.","Kifújva billentsd a medencét, hogy a derekad finoman a földhöz simuljon.","Belégzéssel engedd vissza. Kicsi mozdulat, a fenék a földön marad."],en:["On your back, knees bent, feet flat.","Breathe out and tilt your pelvis so your lower back gently presses into the floor.","Breathe in and release. A small movement; your bottom stays down."]}},
+ heelslide:{hu:"Sarokcsúsztatás",en:"Heel slide",where:{hu:"Matrac",en:"Mat"},anim:"heelslide",
+  tips:{hu:["Hanyatt fekve, térd hajlítva.","Kifújva lassan csúsztasd ki az egyik sarkad, amíg a láb kinyúlik, közben a has alja gyengéden feszes.","Belégzéssel húzd vissza. A derék ne emelkedjen el a földtől.","Utána a másik láb jön."],en:["On your back, knees bent.","Breathe out and slowly slide one heel away until the leg is straight, keeping the lower belly gently engaged.","Breathe in and slide it back. Don't let your lower back arch up.","Then switch legs."]}},
+ bridge:{hu:"Csípőemelés (híd)",en:"Glute bridge",where:{hu:"Matrac",en:"Mat"},anim:"bridge",
+  tips:{hu:["Hanyatt fekve, térd hajlítva, talp csípőszélességben.","Kifújva emeld a csípőd, amíg a térd, a csípő és a váll egy vonalba nem kerül. Csak addig, amíg kényelmes.","Fent szorítsd meg a fenekedet, aztán lassan engedd le.","Ha húzó érzést vagy fájdalmat érzel a hasadon, emeld kisebbre."],en:["On your back, knees bent, feet hip-width apart.","Breathe out and lift your hips until knees, hips and shoulders line up. Only as high as is comfortable.","Squeeze your glutes at the top, then lower slowly.","If you feel pulling or pain in your belly, lift less."]}},
+ catcow:{hu:"Macska-tehén négykézláb",en:"Cat-cow on all fours",where:{hu:"Matrac",en:"Mat"},anim:"catcow",
+  tips:{hu:["Négykézláb, kezek a vállak alatt, térdek a csípő alatt.","Kifújva gömbölyítsd a hátad, a fejed lefelé néz.","Belégzéssel finoman homoríts, a fej előre néz.","Lassan, a légzés ritmusára."],en:["On all fours, hands under shoulders, knees under hips.","Breathe out and round your back, head down.","Breathe in and gently arch, looking forward.","Slowly, in time with your breath."]}},
+ wallpush:{hu:"Fekvőtámasz a falnál",en:"Wall push-up",where:{hu:"Fal",en:"Wall"},anim:"wallpush",
+  tips:{hu:["Állj egy lépésnyire a faltól, kezek vállmagasságban a falon.","A test egyenes, mint egy deszka.","Engedd a mellkasod a fal felé, aztán kifújva told el magad.","Minél közelebb állsz a falhoz, annál könnyebb."],en:["Stand a step away from the wall, hands on it at shoulder height.","Keep your body straight like a plank.","Lower your chest toward the wall, then breathe out and push away.","The closer you stand, the easier it is."]}},
  farmer:{hu:"Farmerséta",en:"Farmer's walk",where:{hu:"Kézisúlyzók",en:"Dumbbells"},anim:"farmer",
   tips:{hu:["Egy-egy súlyzó a kezedben, a kar lóg.","Egyenes testtartás, a váll lent és hátra.","Rövid, nyugodt lépések, normál légzés."],en:["One dumbbell in each hand, arms hanging.","Stand tall, shoulders down and back.","Short, calm steps; breathe normally."]}}
 };
 
 /* ---------- the plan (from the Edzésterv sheet) ---------- */
 const PLAN={
- A:{name:{hu:"A edzés: láb és hát",en:"Workout A: legs and back"},min:40,
-  intro:{hu:["Egyszerű edzés: egymás után 5 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha mindhárom sorban megvan a felső szám, legközelebb jöhet egy kicsit nehezebb súly.","Apa: a combfeszítőn csak fájdalommentes tartományban, könnyű súllyal. Ha a térd 0–10-ből 3–4 fölött fáj, könnyíts vagy hagyd ki.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
-   en:["A simple session: 5 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","The last 2–3 reps should be hard, with 2–3 more in the tank. Hit the top number in all three sets and go a little heavier next time.","Dad: leg extension only in a pain-free range with a light weight. If the knee hurts above 3–4 out of 10, go lighter or skip it.","Never hold your breath: breathe out as you lift."]},
+ A:{name:{hu:"A edzés: hát, bicepsz, comb hátsó",en:"Workout A: back, biceps, hamstrings"},short:{hu:"A edzés",en:"Workout A"},min:44,
+  intro:{hu:["Egyszerű edzés: egymás után 6 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha mindhárom sorban megvan a felső szám, legközelebb jöhet egy kicsit nehezebb súly.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
+   en:["A simple session: 6 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","The last 2–3 reps should be hard, with 2–3 more in the tank. Hit the top number in all three sets and go a little heavier next time.","Never hold your breath: breathe out as you lift."]},
   blocks:[
    {kind:"single",ex:"bike",label:"warmup",target:{hu:"6 perc",en:"6 min"}},
-   {kind:"ex",rounds:3,rest:75,items:[{ex:"curl",reps:"10–12",f:15,m:25}]},
-   {kind:"ex",rounds:3,rest:75,items:[{ex:"ext",reps:"10–12",f:10,m:15}]},
-   {kind:"ex",rounds:3,rest:90,items:[{ex:"rdl",reps:"10",f:6,m:10,each:1}]},
    {kind:"ex",rounds:3,rest:90,items:[{ex:"pulldown",reps:"10–12",f:20,m:35}]},
-   {kind:"ex",rounds:3,rest:60,items:[{ex:"backext",reps:"12",bw:1}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"row",reps:"10–12",f:15,m:30}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"rdl",reps:"10",f:6,m:10,each:1}]},
+   {kind:"ex",rounds:3,rest:75,items:[{ex:"curl",reps:"10–12",f:15,m:25}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"bcurl",reps:"10–12",f:4,m:8,each:1}]},
+   {kind:"ex",rounds:2,rest:45,items:[{ex:"deadbug",reps:"8",side:1,bw:1}]},
    {kind:"single",ex:"stretch",label:"cooldown",target:{hu:"3 perc",en:"3 min"}}
   ]},
- B:{name:{hu:"B edzés: mell, váll, kar",en:"Workout B: chest, shoulders, arms"},min:42,
-  intro:{hu:["Egyszerű edzés: egymás után 5 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","A lábtoló a combot és a csontokat is erősíti, ezért itt is van egy lábgyakorlat. Apa: a térd legfeljebb derékszögig hajoljon.","Az utolsó 2–3 ismétlés legyen nehéz, de még menne 2–3. Ha mindhárom sorban megvan a felső szám, legközelebb jöhet egy kicsit nehezebb súly.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
-   en:["A simple session: 5 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","The leg press strengthens the thighs and the bones, so there's one leg exercise here too. Dad: bend the knees no further than a right angle.","The last 2–3 reps should be hard, with 2–3 more in the tank. Hit the top number in all three sets and go a little heavier next time.","Never hold your breath: breathe out as you lift."]},
+ B:{name:{hu:"B edzés: váll, mell, tricepsz, comb, fenék",en:"Workout B: shoulders, chest, triceps, thighs, glutes"},short:{hu:"B edzés",en:"Workout B"},min:44,
+  intro:{hu:["Egyszerű edzés: egymás után 6 gyakorlat, mindegyikből 3 sor, a sorok között pihenő.","Csináld meg az első sort, írd be az ismétlést és a kilót, pipáld ki, indítsd a pihenőt. Ugyanez a 2. és 3. sorral, aztán jön a következő gyakorlat.","Apa: a combfeszítőn csak fájdalommentes tartományban, könnyű súllyal. Ha a térd 0–10-ből 3–4 fölött fáj, könnyíts vagy hagyd ki.","Soha ne tartsátok vissza a levegőt: kifújva emeljetek."],
+   en:["A simple session: 6 exercises one after another, 3 sets each, with rest between sets.","Do the first set, enter reps and kg, tick it, start the rest. Same for sets 2 and 3, then move to the next exercise.","Dad: leg extension only in a pain-free range with a light weight. If the knee hurts above 3–4 out of 10, go lighter or skip it.","Never hold your breath: breathe out as you lift."]},
   blocks:[
    {kind:"single",ex:"walk",label:"warmup",target:{hu:"6 perc",en:"6 min"}},
-   {kind:"ex",rounds:3,rest:90,items:[{ex:"legpress",reps:"10–12",f:30,m:50}]},
-   {kind:"ex",rounds:3,rest:90,items:[{ex:"chest",reps:"10–12",f:10,m:25}]},
+   {kind:"ex",rounds:3,rest:90,items:[{ex:"spress",reps:"10–12",f:4,m:8,each:1}]},
    {kind:"ex",rounds:3,rest:60,items:[{ex:"fly",reps:"12",f:10,m:20}]},
    {kind:"ex",rounds:3,rest:60,items:[{ex:"lateral",reps:"12",f:2,m:4,each:1}]},
    {kind:"ex",rounds:3,rest:60,items:[{ex:"ohtri",reps:"12",f:4,m:8}]},
+   {kind:"ex",rounds:3,rest:75,items:[{ex:"ext",reps:"10–12",f:10,m:15}]},
+   {kind:"ex",rounds:3,rest:60,items:[{ex:"abduct",reps:"15",f:20,m:30}]},
    {kind:"single",ex:"stretch",label:"cooldown",target:{hu:"3 perc",en:"3 min"}}
+  ]},
+ P:{name:{hu:"Átmozgatás szülés után",en:"Gentle postnatal routine"},short:{hu:"Átmozgatás",en:"Routine"},min:20,
+  intro:{hu:["Ez egy nagyon kíméletes, kb. 20 perces otthoni átmozgatás, eszköz nélkül. A cél most a légzés, a medencefenék és a hasizmok óvatos visszaépítése, nem az erősítés.","Mielőtt elkezded, kérdezd meg a szülészorvosodat vagy a védőnőt, főleg a lepényeltávolítás miatt. A 6 hetes kontroll után érdemes rákérdezni, mikor jöhet több.","Azonnal hagyd abba, és szólj az orvosnak, ha erősödik a vérzés, fájdalmat, nyomást vagy húzó érzést érzel lent, vagy szivárog a vizelet.","Nincs hasprés, plank, ugrálás. Ha valami nehéz, csinálj kevesebbet: ez is teljesen jó.","A kettlebell később jön: ha az orvos engedi, összerakjuk a következő szintet."],
+   en:["A very gentle, about 20-minute home routine with no equipment. The goal right now is breathing, the pelvic floor and carefully rebuilding the core, not strength.","Before you start, check with your obstetrician or midwife, especially after the placenta removal. At the 6-week check, ask when you can do more.","Stop straight away and call your doctor if bleeding increases, or you feel pain, pressure or a dragging feeling low down, or leak urine.","No crunches, planks or jumping. If something feels hard, do less: that's completely fine.","The kettlebell comes later: once your doctor says yes, we'll build the next level."]},
+  blocks:[
+   {kind:"ex",rounds:1,rest:30,items:[{ex:"breath",reps:"10 légzés",bw:1}]},
+   {kind:"ex",rounds:2,rest:30,items:[{ex:"pelvictilt",reps:"10",bw:1}]},
+   {kind:"ex",rounds:2,rest:30,items:[{ex:"heelslide",reps:"8",side:1,bw:1}]},
+   {kind:"ex",rounds:2,rest:45,items:[{ex:"bridge",reps:"8–10",bw:1}]},
+   {kind:"ex",rounds:2,rest:30,items:[{ex:"catcow",reps:"6",bw:1}]},
+   {kind:"ex",rounds:2,rest:45,items:[{ex:"wallpush",reps:"8",bw:1}]},
+   {kind:"single",ex:"walk",label:"walkout",target:{hu:"10–20 perc séta, babakocsival is jó",en:"10–20 min walk, with the pram is fine"}}
   ]}
 };
+const PLAN_KEYS={gym:["A","B"],postnatal:["P"]};
+const planKeys=prof=>PLAN_KEYS[prof?.plan]||PLAN_KEYS.gym;
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -352,12 +382,12 @@ function workoutFor(date){
  let n=0,d=ANCHOR;const step=date>=ANCHOR?1:-1;
  while(d!==date){if(days.includes(dow(d)))n++;d=addDays(d,step)}
  if(step<0)n=-n; // count of training days before this one
- return ((n%2)+2)%2===0?"A":"B";
+ const K=planKeys(S.profile);return K[((n%K.length)+K.length)%K.length];
 }
 function roundsFor(block){
  const start=S.profile?.start_date||todayStr();
  const days=(parse(S.date)-parse(start))/864e5;
- return days<14?Math.min(block.rounds,2):block.rounds;
+ return days<14&&S.profile?.plan!=="postnatal"?Math.min(block.rounds,2):block.rounds;
 }
 
 /* ---------- data layer: Supabase or this device ---------- */
@@ -371,7 +401,7 @@ const Local={
  async signOut(){lsSet("edz_session",null)},
  async demo(){const db=this.db();let id="udemo_lili";if(!db.users[id]){const start=addDays(todayStr(),-60);
   db.users[id]={email:"demo",pw:"",profile:{id,display_name:"Lili",weight_profile:"f",lang:"hu",training_days:[1,4],start_date:start,is_manager:true}};seedDemo(db,id,.85,1);
-  [["udemo_anya","Anya","f",.92,2],["udemo_apa","Apa","m",.72,3],["udemo_petra","Petra","f",.55,4]].forEach(([uid,n,wp,rate,seed])=>{db.users[uid]={email:uid,pw:"",profile:{id:uid,display_name:n,weight_profile:wp,lang:"hu",training_days:[0,3],start_date:start}};seedDemo(db,uid,rate,seed)});
+  [["udemo_anya","Anya","f",.92,2,"gym",[0,3]],["udemo_apa","Apa","m",.72,3,"gym",[0,3]],["udemo_petra","Petra","f",.7,4,"postnatal",[0,1,2,3,4]]].forEach(([uid,n,wp,rate,seed,plan,td])=>{db.users[uid]={email:uid,pw:"",profile:{id:uid,display_name:n,weight_profile:wp,lang:"hu",training_days:td,start_date:plan==="postnatal"?addDays(todayStr(),-12):start,plan}};seedDemo(db,uid,rate,seed)});
   this.put(db)}lsSet("edz_session",id);return {id}},
  async listMembers(uid){const db=this.db();const me=db.users[uid]?.profile;if(!me?.is_manager)return [me];const all=Object.values(db.users).map(u=>u.profile);const demo=uid.startsWith("udemo");return all.filter(p=>demo?p.id.startsWith("udemo"):!p.id.startsWith("udemo"))},
  async logsRange(uid,from,to){return (this.db().logs[uid]||[]).filter(l=>l.done&&l.workout_date>=from&&l.workout_date<=to)},
@@ -385,7 +415,7 @@ const Local={
 function seedDemo(db,id,rate=.9,seed=1){
  const prof=db.users[id].profile;const male=prof.weight_profile==="m";let rnd=seed*7919;const R=()=>(rnd=rnd*16807%2147483647)/2147483647;
  const L=db.logs[id]=[];let d=prof.start_date,n=0;const days=prof.training_days;
- while(d<todayStr()){if(days.includes(dow(d))&&R()<rate){const w=PLAN[n%2?"B":"A"];n++;const steps=Math.floor(n/3);
+ while(d<todayStr()){if(days.includes(dow(d))&&R()<rate){const K=planKeys(prof),w=PLAN[K[n%K.length]];n++;const steps=Math.floor(n/3);
   w.blocks.forEach(b=>{if(b.kind==="single"){L.push({workout_date:d,exercise_id:b.ex,set_no:1,done:true});return}
    for(let r=1;r<=b.rounds;r++)b.items.forEach(it=>{if(it.bw){L.push({workout_date:d,exercise_id:it.ex,set_no:r,reps:8,done:true});return}
     const top=parseInt(String(it.reps).split("–").pop())||10;const base=male?it.m:it.f;const inc=it.each?1:(base>=20?2.5:1.25);
@@ -399,7 +429,7 @@ const Remote={
  async signIn(email,pw){const {data,error}=await SB.auth.signInWithPassword({email,password:pw});if(error)throw error;return data.user},
  async signOut(){await SB.auth.signOut()},
  async getProfile(id){const {data,error}=await SB.from("edzes_profiles").select("*").eq("id",id).maybeSingle();if(error)throw error;if(data){const {data:m}=await SB.from("edzes_managers").select("user_id").eq("user_id",id).maybeSingle();data.is_manager=!!m}return data},
- async saveProfile(p){const {is_manager,...row}=p;const {data,error}=await SB.from("edzes_profiles").upsert(row).select().single();if(error)throw error;data.is_manager=!!S.profile?.is_manager;return data},
+ async saveProfile(p){const {is_manager,...row}=p;const q=S.profile?.id===row.id?SB.from("edzes_profiles").update(row).eq("id",row.id):SB.from("edzes_profiles").insert(row);const {data,error}=await q.select().single();if(error)throw error;data.is_manager=!!S.profile?.is_manager;return data},
  async listMembers(uid){const {data,error}=await SB.from("edzes_profiles").select("*").order("display_name");if(error)throw error;return data},
  async logsRange(uid,from,to){const {data,error}=await SB.from("edzes_set_logs").select("exercise_id,set_no,reps,kg,workout_date").eq("user_id",uid).eq("done",true).gte("workout_date",from).lte("workout_date",to).order("workout_date").limit(5000);if(error)throw error;return data},
  async logsFor(uid,date){const {data,error}=await SB.from("edzes_set_logs").select("*").eq("user_id",uid).eq("workout_date",date);if(error)throw error;return data},
@@ -525,6 +555,34 @@ const ANIM={
   b:{hip:[70,116],t:-90,ua:-98,fa:-94,th:0,sh:90},
   bg:`${ground}<line x1="58" y1="122" x2="58" y2="50" stroke="var(--eq2)" stroke-width="10" stroke-linecap="round"/><line x1="56" y1="124" x2="104" y2="124" stroke="var(--eq2)" stroke-width="9" stroke-linecap="round"/><line x1="76" y1="159" x2="76" y2="128" stroke="var(--eq)" stroke-width="6"/>`,
   fg:J=>db(J.ha,90)},
+ bcurl:{dur:2.6,
+  a:{hip:[100,88],t:-90,ua:96,fa:94,th:92,sh:88},
+  b:{hip:[100,88],t:-90,ua:98,fa:-58,th:92,sh:88},
+  bg:ground,fg:J=>db(J.ha,0)},
+ breath:{dur:4.5,
+  a:{hip:[104,140],t:180,ua:-8,fa:-60,th:-55,sh:60,ft:0,belly:2},
+  b:{hip:[104,140],t:180,ua:-8,fa:-60,th:-55,sh:60,ft:0,belly:8},
+  bg:mat,fg:J=>`<ellipse cx="${f1(J.hip[0]-16)}" cy="${f1(J.hip[1]-6)}" rx="13" ry="${f1(J.p.belly)}" fill="var(--fig)"/>`},
+ pelvictilt:{dur:3,
+  a:{hip:[104,140],t:180,ua:0,fa:0,th:-55,sh:60,ft:0},
+  b:{hip:[104,137],t:181,ua:0,fa:0,th:-52,sh:58,ft:0},
+  bg:mat},
+ heelslide:{dur:3.2,
+  a:{hip:[90,140],t:180,ua:0,fa:0,th:-55,sh:60,ft:0,th2:-55,sh2:60,ft2:0},
+  b:{hip:[90,140],t:180,ua:0,fa:0,th:-4,sh:2,ft:-80,th2:-55,sh2:60,ft2:0},
+  bg:mat},
+ bridge:{dur:3.2,
+  a:{hip:[100,141],t:180,hd:0,ua:0,fa:0,th:-55,sh:60,ft:0},
+  b:{hip:[98,120],t:156,hd:24,ua:24,fa:24,th:-20,sh:80,ft:0},
+  bg:mat},
+ catcow:{dur:4,
+  a:{hip:[128,112],t:196,hd:-20,ua:90,fa:90,th:90,sh:0,ft:0},
+  b:{hip:[128,108],t:192,hd:60,ua:90,fa:90,th:94,sh:0,ft:0},
+  bg:mat},
+ wallpush:{dur:2.8,
+  a:{hip:[104,88],t:-122,ua:178,fa:178,th:62,sh:62,ft:0},
+  b:{hip:[96,90],t:-136,ua:120,fa:-158,th:52,sh:52,ft:0},
+  bg:`${ground}<rect x="0" y="0" width="16" height="159" fill="var(--eq)"/>`},
  farmer:{dur:1.3,
   a:{hip:[100,90],t:-90,ua:90,fa:90,th:66,sh:94,th2:114,sh2:128,ft:-2,ft2:20},
   b:{hip:[100,90],t:-90,ua:90,fa:90,th:114,sh:128,th2:66,sh2:94,ft:20,ft2:-2},
@@ -562,7 +620,7 @@ function frame(name,k){
  if(name==="abduct")return abductSVG(k);
  if(name==="lateral")return lateralSVG(k);
  if(name==="fly")return flySVG(k);
- const A=ANIM[name];const p=poseAt(A,k);const J=joints(p);J.ang=p.sh;
+ const A=ANIM[name];const p=poseAt(A,k);const J=joints(p);J.ang=p.sh;J.p=p;
  return A.bg+figure(J,{noFarArm:name==="dbrow"?false:false})+(A.fg?A.fg(J):"");
 }
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -641,7 +699,7 @@ async function loadDay(){
  const uid=S.user.id;
  const [logs,last]=await Promise.all([DB.logsFor(uid,S.date),DB.lastFor(uid,S.date)]);
  S.logs={};logs.forEach(l=>S.logs[l.exercise_id+"#"+l.set_no]=l);
- if(!S.override[S.date]&&logs.length){const ids=new Set(logs.map(l=>l.exercise_id));const w=["A","B"].find(k=>PLAN[k].blocks.some(b=>(b.items||[b]).some(i=>ids.has(i.ex))));if(w&&w!==workoutFor(S.date))S.override[S.date]=w}
+ if(!S.override[S.date]&&logs.length){const ids=new Set(logs.map(l=>l.exercise_id));const w=planKeys(S.profile).find(k=>PLAN[k].blocks.some(b=>(b.items||[b]).some(i=>ids.has(i.ex))));if(w&&w!==workoutFor(S.date))S.override[S.date]=w}
  S.last={};last.forEach(l=>{const k=l.exercise_id+"#"+l.set_no;if(!S.last[k])S.last[k]=l;if(!S.last[l.exercise_id])S.last[l.exercise_id]=l});
  const from=addDays(S.date,-45),to=addDays(S.date,45);S.doneDates=new Set(await DB.doneDates(uid,from,to));
 }
@@ -669,7 +727,7 @@ function setRow(it,r){
   <div class="inputs"><label class="num"><input inputmode="numeric" data-f="reps" value="${esc(log.reps??(log.done?"":prev?.reps??""))}" placeholder="${esc(repsPh)}" aria-label="${t("reps")}"><span>${it.dist?"m":t("reps")}</span></label>
    ${it.bw?"":`<label class="num"><input inputmode="decimal" data-f="kg" value="${esc(fmtKg(log.kg??(log.done?null:prev?.kg)))}" placeholder="${esc(fmtKg(kgPh))}" aria-label="${unit}"><span>${unit}</span></label>`}</div>
   <button class="check" data-check aria-label="${t("doneMark")}" aria-pressed="${!!log.done}">${I.check}</button>
-  <div class="prev">${prev?esc(t("prev")(prev.reps??"–",fmtKg(prev.kg)??"–")):(r===1&&!it.bw?esc(t("first")):"")}</div>
+  <div class="prev">${prev?esc(it.bw?t("prevBw")(prev.reps??"–"):t("prev")(prev.reps??"–",fmtKg(prev.kg)??"–")):(r===1&&!it.bw?esc(t("first")):"")}</div>
  </div>`;
 }
 function renderDay(){
@@ -677,15 +735,15 @@ function renderDay(){
  let body="";
  if(!w){
   body=`<div class="card restday"><svg viewBox="0 0 200 170" data-anim="walk">${frame("walk",.3)}</svg><h1>${t("restDay")}</h1><p>${t("restText")}</p>
-   <p class="hint" style="margin-top:16px">${t("trainAnyway")}</p><div class="choice"><button class="btn" data-w="A">${t("workoutA")}</button><button class="btn" data-w="B">${t("workoutB")}</button></div></div>`;
+   <p class="hint" style="margin-top:16px">${t("trainAnyway")}</p><div class="choice">${planKeys(S.profile).map(k=>`<button class="btn" data-w="${k}">${esc(PLAN[k].short[S.lang])}</button>`).join("")}</div></div>`;
  }else{
-  const W=PLAN[w];let total=0,done=0,blocks="";
+  const W=PLAN[w];let total=0,done=0,blocks="",exNo=0;
   W.blocks.forEach((b,bi)=>{
    if(b.kind==="single"){const key=b.ex+"#1",log=S.logs[key]||{};total++;if(log.done)done++;
     blocks+=`<section class="block"><div class="blockhead"><h2>${t(b.label)}</h2></div><div class="ex">${exHead(b.ex,b.target[S.lang])}<div class="single ${log.done?"done":""}" data-key="${key}" data-ex="${b.ex}" data-set="1"><span style="font-weight:700">${esc(b.target[S.lang])}</span><button class="check" data-check aria-label="${t("doneMark")}" aria-pressed="${!!log.done}">${I.check}</button></div></div></section>`;return}
-   if(b.kind==="ex"){const it=b.items[0],R=roundsFor(b);const sub=`${t("setsN")(R)} × ${it.reps} ${t("reps")}`;let rows="";
+   if(b.kind==="ex"){const it=b.items[0],R=roundsFor(b);exNo++;const sub=`${t("setsN")(R)} × ${it.reps}${/[a-zá-ű]/i.test(it.reps)?"":" "+t("reps")}${it.side?(S.lang==="hu"?" oldalanként":" each side"):""}`;let rows="";
     for(let r=1;r<=R;r++){total++;if(S.logs[it.ex+"#"+r]?.done)done++;rows+=setRow(it,r)}
-    blocks+=`<section class="block"><div class="blockhead"><h2>${bi}. ${t("exercise")}</h2><span class="tag">${t("setsN")(R)}</span></div><div class="ex">${exHead(it.ex,sub)}${rows}</div>
+    blocks+=`<section class="block"><div class="blockhead"><h2>${exNo}. ${t("exercise")}</h2><span class="tag">${t("setsN")(R)}</span></div><div class="ex">${exHead(it.ex,sub)}${rows}</div>
      <div class="rest"><div class="resticon">${I.hand}</div><span>${t("restBetween")(b.rest)}</span><button class="startbtn" data-rest="${b.rest}">${I.clock}${t("start")}</button></div></section>`;return}
    const R=roundsFor(b);let h=`<section class="block"><div class="blockhead"><h2>${t("superset")} ${bi}</h2><span class="tag">${t("rounds")(R)}</span></div>`;
    for(let r=1;r<=R;r++){
@@ -826,7 +884,7 @@ const fmtInt=n=>new Intl.NumberFormat(S.lang==="hu"?"hu-HU":"en-GB",{maximumFrac
 function schedFor(prof,date){
  const days=(prof.training_days||[0,3]).slice().sort((a,b)=>a-b);if(!days.includes(dow(date)))return null;
  let n=0,d=ANCHOR;const step=date>=ANCHOR?1:-1;while(d!==date){if(days.includes(dow(d)))n++;d=addDays(d,step)}if(step<0)n=-n;
- return ((n%2)+2)%2===0?"A":"B";
+ const K=planKeys(prof);return K[((n%K.length)+K.length)%K.length];
 }
 function plannedSets(prof,date){const w=schedFor(prof,date);if(!w)return 0;const early=(parse(date)-parse(prof.start_date||date))/864e5<14;
  return PLAN[w].blocks.reduce((a,b)=>a+(b.kind==="single"?1:(early?Math.min(2,b.rounds):b.rounds)*b.items.length),0)}
