@@ -215,7 +215,7 @@ const T={hu:{
  prev:(r,k)=>`Legutóbb: ${r} × ${k} kg`,first:"Első alkalom: a javasolt súllyal kezdj",
  warmup:"Bemelegítés",cooldown:"Levezetés",doneMark:"Kész",
  finish:"Edzés befejezése",finished:"Szép munka!",finishedText:(d,t)=>`${d} / ${t} sor kész. Minden mentve.`,ok:"Rendben",
- settings:"Beállítások",language:"Nyelv",trainingDays:"Edzésnapok",daysHint:"Az első kiválasztott nap A, a következő B edzés, és így felváltva.",
+ settings:"Beállítások",language:"Nyelv",theme:"Megjelenés",light:"Világos",dark:"Sötét",trainingDays:"Edzésnapok",daysHint:"Az első kiválasztott nap A, a következő B edzés, és így felváltva.",
  logout:"Kijelentkezés",save:"Mentés",saved:"Mentve",calendar:"Válassz napot",legendTrain:"A / B: edzésnap",legendDone:"edzés megvolt",
  howTo:"Mire figyelj",target:"Cél",where:"Hol",startW:"Kezdősúly",estMin:m=>`kb. ${m} perc`,progressTxt:(d,t)=>`${d} / ${t} kész`,
  easyWeeks:"Az első két hétben 2 sor gyakorlatonként, könnyű súllyal: most a mozdulatot tanuljátok.",exercise:"gyakorlat",setsN:n=>`${n} sor`,restBetween:s=>`Pihenő ${s} mp minden sor után`,
@@ -238,7 +238,7 @@ const T={hu:{
  prev:(r,k)=>`Last time: ${r} × ${k} kg`,first:"First time: start with the suggested weight",
  warmup:"Warm-up",cooldown:"Cool-down",doneMark:"Done",
  finish:"Finish workout",finished:"Great work!",finishedText:(d,t)=>`${d} of ${t} sets done. Everything is saved.`,ok:"OK",
- settings:"Settings",language:"Language",trainingDays:"Training days",daysHint:"The first chosen day is workout A, the next is B, and so on.",
+ settings:"Settings",language:"Language",theme:"Appearance",light:"Light",dark:"Dark",trainingDays:"Training days",daysHint:"The first chosen day is workout A, the next is B, and so on.",
  logout:"Log out",save:"Save",saved:"Saved",calendar:"Pick a day",legendTrain:"A / B: training day",legendDone:"workout done",
  howTo:"What to watch",target:"Target",where:"Where",startW:"Starting weight",estMin:m=>`about ${m} min`,progressTxt:(d,t)=>`${d} of ${t} done`,
  easyWeeks:"First two weeks: 2 sets per exercise with light weights while you learn the movements.",exercise:"exercise",setsN:n=>`${n} sets`,restBetween:s=>`Rest ${s} s after each set`,
@@ -796,15 +796,17 @@ async function openCal(){
  draw();
 }
 function openSettings(){
- const p=S.profile;let days=[...(p.training_days||[0,3])],lang=S.lang,wp=p.weight_profile||"f";
+ const p=S.profile;let days=[...(p.training_days||[0,3])],lang=S.lang,wp=p.weight_profile||"f",theme=lsGet("edz_theme","light");
  const el=sheet(`<div id="setBody"></div>`);
  const draw=()=>{el.querySelector("#setBody").innerHTML=`<div class="sheethead"><h2>${t("settings")}</h2><button class="close" data-close aria-label="×">×</button></div>
   <label class="field"><span>${t("name")}</span><input id="sName" value="${esc(p.display_name||"")}"></label>
   <div class="field"><span>${t("language")}</span><div class="seg" id="sLang"><button data-v="hu" class="${lang==="hu"?"on":""}">Magyar</button><button data-v="en" class="${lang==="en"?"on":""}">English</button></div></div>
+  <div class="field"><span>${t("theme")}</span><div class="seg" id="sTheme"><button data-v="light" class="${theme==="light"?"on":""}">${t("light")}</button><button data-v="dark" class="${theme==="dark"?"on":""}">${t("dark")}</button></div></div>
   <div class="field"><span>${t("trainingDays")}</span><div class="days" id="sDays">${t("dows").map((d,i)=>`<button data-i="${i}" class="${days.includes(i)?"on":""}" aria-pressed="${days.includes(i)}">${d}</button>`).join("")}</div><p class="hint">${t("daysHint")}</p></div>
   <div class="field"><span>${t("weights")}</span><div class="seg" id="sWp"><button data-v="f" class="${wp==="f"?"on":""}">${t("wLight")}</button><button data-v="m" class="${wp==="m"?"on":""}">${t("wHeavy")}</button></div></div>
   <button class="finish" id="sSave">${t("save")}</button><button class="btn" id="sOut" style="width:100%;margin-top:12px">${t("logout")}</button>`;
   el.querySelector("#sLang").onclick=e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.v;S.lang=lang;draw()};
+  el.querySelector("#sTheme").onclick=e=>{const b=e.target.closest("button");if(!b)return;theme=b.dataset.v;lsSet("edz_theme",theme);applyTheme(theme);draw()};
   el.querySelector("#sWp").onclick=e=>{const b=e.target.closest("button");if(!b)return;wp=b.dataset.v;draw()};
   el.querySelector("#sDays").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;days=days.includes(i)?days.filter(x=>x!==i):[...days,i].sort((a,b)=>a-b);draw()};
   el.querySelector("#sSave").onclick=async()=>{try{S.profile=await DB.saveProfile({id:p.id,display_name:el.querySelector("#sName").value.trim(),lang,training_days:days,weight_profile:wp});S.lang=lang;lsSet("edz_lang",lang);el.remove();await loadDay();renderDay();alertBar(t("saved"))}catch(e){alertBar(t("errGeneric"))}};
@@ -951,9 +953,11 @@ async function renderProgress(){
  }catch(e){body.className="hint";body.textContent=t("errGeneric")}
 }
 
+/* ---------- theme ---------- */
+function applyTheme(th){document.documentElement.dataset.theme=th==="dark"?"dark":"light";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=th==="dark"?"#121619":"#1f6fb8"}
 /* ---------- boot ---------- */
 async function boot(){
- S.lang=lsGet("edz_lang","hu");
+ S.lang=lsGet("edz_lang","hu");applyTheme(lsGet("edz_theme","light"));
  $("#app").innerHTML=`<div class="wrap" style="padding-top:40vh;text-align:center;color:var(--soft)">${T[S.lang].loading}</div>`;
  if(CFG.url&&CFG.key){
   try{await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=res;s.onerror=rej;document.head.append(s)});
