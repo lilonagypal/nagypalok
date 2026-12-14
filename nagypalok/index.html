@@ -592,7 +592,7 @@ function renderAuth(){
     if(u.pending){err.style.color="var(--green)";err.textContent=t("checkEmail");S.authMode="login";return}
     await afterLogin(u,{display_name:name,weight_profile:wp})}
    else{const u=await DB.signIn(email,pw);await afterLogin(u)}
-  }catch(x){err.textContent=reg?(/invitation/i.test(x?.message||"")?t("errInvite"):t("errGeneric")):t("errLogin")}
+  }catch(x){err.textContent=reg?(/invitation|saving new user/i.test(x?.message||"")?t("errInvite"):t("errGeneric")):t("errLogin")}
  });
 }
 async function afterLogin(u,seed){
