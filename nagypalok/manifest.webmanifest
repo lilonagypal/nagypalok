@@ -1,0 +1,29 @@
+{
+ "name": "Nagypálok",
+ "short_name": "Nagypálok",
+ "description": "Családi edzésnapló",
+ "lang": "hu",
+ "start_url": "/nagypalok",
+ "scope": "/nagypalok",
+ "display": "standalone",
+ "background_color": "#f4f1ea",
+ "theme_color": "#1f6fb8",
+ "icons": [
+  {
+   "src": "/nagypalok/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/nagypalok/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/nagypalok/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
