@@ -26,6 +26,19 @@
      "value": "strict-origin-when-cross-origin"
     }
    ]
+  },
+  {
+   "source": "/nagypalok/sw.js",
+   "headers": [
+    {
+     "key": "Service-Worker-Allowed",
+     "value": "/nagypalok"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
   }
  ]
 }
