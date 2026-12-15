@@ -145,17 +145,14 @@ h2{font-size:20px;margin:0;font-weight:800;line-height:1.2}
 .days button.on{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
 .hint{color:var(--soft);font-size:14px;margin:6px 0 0}
 .summary{text-align:center}
-.inst{background:var(--blueSoft);border:1.5px solid var(--blue);border-radius:18px;padding:14px 16px;margin:0 0 14px}
-.inst .ih{display:flex;align-items:center;gap:12px}
-.inst .ih img{width:44px;height:44px;border-radius:11px;flex:none}
-.inst .ih b{flex:1;font-size:18px;line-height:1.25}
-.inst .ix{border:0;background:transparent;font-size:26px;line-height:1;width:44px;height:44px;flex:none;color:var(--soft)}
-.inst ol{margin:10px 0 0;padding-left:24px;font-size:16px;line-height:1.45}
-.inst ol li{margin:4px 0}
-.inst .shr{display:inline-block;vertical-align:-4px;width:20px;height:20px;color:var(--blue)}
-.inst p{margin:8px 0 0;font-size:14px;color:var(--soft)}
-.inst .ib{display:flex;gap:10px;margin-top:12px}
-.inst .ib button{flex:1;min-height:46px}
+.inst{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 6px 10px 10px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.inst img{width:46px;height:46px;border-radius:12px;flex:none}
+.inst b{flex:1;font-size:15px;line-height:1.3;font-weight:700}
+.inst .ig{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--blue);color:var(--blueInk);font-weight:800;font-size:16px}
+.inst .ix{border:0;background:transparent;font-size:26px;line-height:1;width:40px;height:44px;flex:none;color:var(--soft)}
+.isteps{margin:4px 0 0;padding-left:24px;font-size:17px;line-height:1.5}.isteps li{margin:6px 0}
+.isteps .shr{display:inline-block;vertical-align:-4px;width:22px;height:22px;color:var(--blue)}
+.inote{color:var(--soft);font-size:15px;margin:10px 0 0}
 .who{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:0 0 12px;scrollbar-width:none}
 .who button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:800}
 .who button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -240,7 +237,7 @@ const T={hu:{
  howTo:"Mire figyelj",target:"Cél",where:"Hol",startW:"Kezdősúly",estMin:m=>`kb. ${m} perc`,progressTxt:(d,t)=>`${d} / ${t} kész`,
  walkout:"Séta",easyWeeks:"Az első két hétben 2 sor gyakorlatonként, könnyű súllyal: most a mozdulatot tanuljátok.",exercise:"gyakorlat",setsN:n=>`${n} sor`,restBetween:s=>`Pihenő ${s} mp minden sor után`,
  more:"Tovább",less:"Kevesebb",errLogin:"Hibás e-mail vagy jelszó.",errGeneric:"Valami nem sikerült. Próbáld újra.",errPw:"A jelszó legalább 6 karakter legyen.",errInvite:"Ezzel az e-mail-címmel még nem lehet regisztrálni. Szólj Lilinek, hogy vegye fel.",
- instTitle:"Tedd ki a telefonod kezdőképernyőjére",instLater:"Később",instBtn:"Telepítés",instDone:"Kész! Mostantól a kezdőképernyőről is megnyithatod.",
+ instTitle:"Tedd ki a Nagypálokot a kezdőképernyőre.",instHowIos:"Telepítés iPhone-ra",instHowAndroid:"Telepítés",instOk:"Rendben",instLater:"Később",instBtn:"Telepítés",instDone:"Kész! Mostantól a kezdőképernyőről is megnyithatod.",
  instIos:["Koppints alul (iPaden felül) a Megosztás gombra: egy négyzet, belőle felfelé mutató nyíllal.","Görgess lejjebb, és válaszd: Főképernyőhöz adás.","Koppints a Hozzáadás gombra. A Nagypálok ikon megjelenik a kezdőképernyőn."],
  instIosOther:"Ha nem Safariban vagy, a Megosztás gomb a címsor mellett vagy a ⋯ menüben van. Ha nincs benne a Főképernyőhöz adás, nyisd meg az oldalt Safariban.",
  instSamsung:["Koppints alul a menü gombra (három vízszintes vonal).","Válaszd: Oldal hozzáadása ehhez → Kezdőképernyő.","Koppints a Hozzáadás gombra."],
@@ -270,7 +267,7 @@ const T={hu:{
  howTo:"What to watch",target:"Target",where:"Where",startW:"Starting weight",estMin:m=>`about ${m} min`,progressTxt:(d,t)=>`${d} of ${t} done`,
  walkout:"Walk",easyWeeks:"First two weeks: 2 sets per exercise with light weights while you learn the movements.",exercise:"exercise",setsN:n=>`${n} sets`,restBetween:s=>`Rest ${s} s after each set`,
  more:"More",less:"Less",errLogin:"Wrong email or password.",errGeneric:"Something went wrong. Please try again.",errPw:"The password needs at least 6 characters.",errInvite:"This email isn't invited yet. Ask Lili to add it.",
- instTitle:"Add the app to your home screen",instLater:"Later",instBtn:"Install",instDone:"Done! You can now open it from your home screen.",
+ instTitle:"Add Nagypálok to your home screen.",instHowIos:"Install on iPhone",instHowAndroid:"Install",instOk:"OK",instLater:"Later",instBtn:"Install",instDone:"Done! You can now open it from your home screen.",
  instIos:["Tap the Share button at the bottom (top on iPad): a square with an arrow pointing up.","Scroll down and choose Add to Home Screen.","Tap Add. The Nagypálok icon appears on your home screen."],
  instIosOther:"If you're not in Safari, the Share button is next to the address bar or in the ⋯ menu. If Add to Home Screen isn't there, open the page in Safari.",
  instSamsung:["Tap the menu button at the bottom (three horizontal lines).","Choose Add page to → Home screen.","Tap Add."],
@@ -910,7 +907,7 @@ function openSettings(){
   el.querySelector("#sTheme").onclick=e=>{const b=e.target.closest("button");if(!b)return;theme=b.dataset.v;lsSet("edz_theme",theme);applyTheme(theme);draw()};
   el.querySelector("#sWp").onclick=e=>{const b=e.target.closest("button");if(!b)return;wp=b.dataset.v;draw()};
   el.querySelector("#sDays").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;days=days.includes(i)?days.filter(x=>x!==i):[...days,i].sort((a,b)=>a-b);draw()};
-  el.querySelector("#sInst")?.addEventListener("click",()=>{el.remove();openInstallHelp()});
+  el.querySelector("#sInst")?.addEventListener("click",async()=>{el.remove();if(deferredInstall){deferredInstall.prompt();deferredInstall=null}else openInstallHelp()});
   el.querySelector("#sSave").onclick=async()=>{try{S.profile=await DB.saveProfile({id:p.id,display_name:el.querySelector("#sName").value.trim(),lang,training_days:days,weight_profile:wp});S.lang=lang;lsSet("edz_lang",lang);el.remove();if(S.view==="progress"){await renderProgress()}else{await loadDay();renderDay()}alertBar(t("saved"))}catch(e){alertBar(t("errGeneric"))}};
   el.querySelector("#sOut").onclick=async()=>{await DB.signOut();S.user=null;S.profile=null;S.override={};S.view="day";S.members=[];S.progUser=null;el.remove();render()};
  };
@@ -1092,28 +1089,32 @@ function platform(){const ua=navigator.userAgent||"";
  if(/Android/.test(ua))return "android";
  return "desktop"}
 const SHARE=`<svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>`;
+function installSteps(){
+ const pf=platform();let steps=[],note="";
+ if(pf==="ios"||pf==="iosOther"){steps=t("instIos").map((x,i)=>i===0?esc(x).replace(/Megosztás gombra|Share button/,m=>m+" "+SHARE):esc(x));note=(pf==="iosOther"?t("instIosOther")+" ":"")+t("instNote")}
+ else if(pf==="samsung")steps=t("instSamsung").map(esc);
+ else if(pf==="inapp")note=t("instInApp");
+ else steps=t("instChrome").map(esc);
+ return {pf,html:(steps.length?`<ol class="isteps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:"")+(note?`<p class="inote">${esc(note)}</p>`:"")};
+}
 function installHTML(force){
  if(isStandalone()||DB===Local&&!force)return "";
  if(!force){const until=lsGet("edz_inst_later",0);if(until&&Date.now()<until)return ""}
- const pf=platform();if(pf==="desktop"&&!deferredInstall&&!force)return "";
- let steps=[],extra="",btn="";
- if(deferredInstall&&pf!=="ios"&&pf!=="iosOther")btn=`<button class="btn primary" id="instGo">${t("instBtn")}</button>`;
- if(pf==="ios"||pf==="iosOther"){steps=t("instIos").map((x,i)=>i===0?esc(x).replace(/Megosztás gombra|Share button/,m=>m+" "+SHARE):esc(x));if(pf==="iosOther")extra=t("instIosOther")}
- else if(pf==="samsung")steps=t("instSamsung").map(esc);
- else if(pf==="inapp")extra=t("instInApp");
- else steps=t("instChrome").map(esc);
- return `<div class="inst" id="inst" role="region" aria-label="${esc(t("instTitle"))}"><div class="ih"><img src="/nagypalok/apple-touch-icon.png" alt=""><b>${t("instTitle")}</b><button class="ix" id="instX" aria-label="${t("instLater")}">×</button></div>
-  ${btn&&pf!=="inapp"?"":steps.length?`<ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${extra?`<p>${esc(extra)}</p>`:""}${pf==="ios"||pf==="iosOther"?`<p>${t("instNote")}</p>`:""}
-  <div class="ib">${btn}<button class="btn" id="instLater">${t("instLater")}</button></div></div>`}
+ if(platform()==="desktop"&&!deferredInstall&&!force)return "";
+ return `<div class="inst" id="inst" role="region" aria-label="${esc(t("instTitle"))}"><img src="/nagypalok/apple-touch-icon.png" alt=""><b>${t("instTitle")}</b><button class="ig" id="instGo">${t("instBtn")}</button><button class="ix" id="instX" aria-label="${t("instLater")}">×</button></div>`;
+}
+function openInstallHelp(){
+ const {pf,html}=installSteps();const ios=pf==="ios"||pf==="iosOther";
+ const el=sheet(`<div class="sheethead"><h2>${ios?t("instHowIos"):t("instHowAndroid")}</h2><button class="close" data-close aria-label="×">×</button></div>${html}<button class="finish" data-close style="margin-top:18px">${t("instOk")}</button>`);
+}
 function bindInstall(){
- const later=()=>{lsSet("edz_inst_later",Date.now()+7*864e5);document.getElementById("inst")?.remove()};
- document.getElementById("instX")?.addEventListener("click",later);
- document.getElementById("instLater")?.addEventListener("click",later);
- document.getElementById("instGo")?.addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;refreshInstall()});
+ document.getElementById("instX")?.addEventListener("click",()=>{lsSet("edz_inst_later",Date.now()+7*864e5);document.getElementById("inst")?.remove()});
+ document.getElementById("instGo")?.addEventListener("click",async()=>{
+  if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;refreshInstall();return}
+  openInstallHelp()});
 }
 function refreshInstall(){const el=document.getElementById("inst"),slot=document.getElementById("instSlot");const h=installHTML();
  if(el){if(h){el.outerHTML=h}else el.remove()}else if(slot&&h){slot.innerHTML=h}bindInstall()}
-function openInstallHelp(){const h=installHTML(true)||`<div class="inst"><div class="ih"><b>${t("instDone")}</b></div></div>`;sheet(`<div class="sheethead"><h2>${t("instSettings")}</h2><button class="close" data-close aria-label="×">×</button></div>${h.replace('id="inst"','')}`);bindInstall();document.querySelector(".sheet #instLater")?.addEventListener("click",()=>document.querySelector(".sheet")?.remove())}
 if("serviceWorker" in navigator&&location.pathname.startsWith("/nagypalok")){try{navigator.serviceWorker.register("/nagypalok/sw.js",{scope:"/nagypalok"}).catch(()=>{})}catch(e){}}
 /* ---------- theme ---------- */
 function applyTheme(th){document.documentElement.dataset.theme=th==="dark"?"dark":"light";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=th==="dark"?"#121619":"#1f6fb8"}
