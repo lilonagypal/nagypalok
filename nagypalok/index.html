@@ -9,8 +9,8 @@
 <meta name="application-name" content="Nagypálok">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/nagypalok/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/nagypalok/icon-192.png?v=3">
-<link rel="apple-touch-icon" href="/nagypalok/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/nagypalok/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="/nagypalok/apple-touch-icon.png?v=4">
 <title>Nagypálok</title>
 <meta name="theme-color" content="#1f7ac4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1101,7 +1101,7 @@ function installHTML(force){
  if(isStandalone()||DB===Local&&!force)return "";
  if(!force){const until=lsGet("edz_inst_later",0);if(until&&Date.now()<until)return ""}
  if(platform()==="desktop"&&!deferredInstall&&!force)return "";
- return `<div class="inst" id="inst" role="region" aria-label="${esc(t("instTitle"))}"><img src="/nagypalok/apple-touch-icon.png?v=3" alt=""><b>${t("instTitle")}</b><button class="ig" id="instGo">${t("instBtn")}</button><button class="ix" id="instX" aria-label="${t("instLater")}">×</button></div>`;
+ return `<div class="inst" id="inst" role="region" aria-label="${esc(t("instTitle"))}"><img src="/nagypalok/apple-touch-icon.png?v=4" alt=""><b>${t("instTitle")}</b><button class="ig" id="instGo">${t("instBtn")}</button><button class="ix" id="instX" aria-label="${t("instLater")}">×</button></div>`;
 }
 function openInstallHelp(){
  const {pf,html}=installSteps();const ios=pf==="ios"||pf==="iosOther";
